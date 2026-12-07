@@ -1,0 +1,11 @@
+# ----------------------------------------------------------------------------
+#  Beatport Helper (Mac, API v4) v1.2.0
+#  Reads Beatport data through the local Beatport Helper service, which uses
+#  Beatport's official API (api.beatport.com/v4) with your own Beatport login.
+#  The helper must be running: see README.md (install.sh sets it up).
+#  Written from scratch for personal use; field set and options inspired by
+#  stevehero's Beatport v6 scripts (no code taken from them).
+# ----------------------------------------------------------------------------
+
+[SearchBy]=Release||%album%||+%s
+[Include]=Beatport Helper_Release Search.inc
