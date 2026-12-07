@@ -1,0 +1,199 @@
+{
+  "key": "SettingBeatportHelper",
+  "title": "Beatport Helper settings",
+  "settings": [
+    {
+      "type": "heading",
+      "title": "Title and artists"
+    },
+    {
+      "type": "bool",
+      "key": "BpHOriginalMixRemove",
+      "title": "Remove \"(Original Mix)\" from TITLE",
+      "description": "Title (Original Mix) => Title. Other mix names are kept. [Default: on]",
+      "default": true
+    },
+    {
+      "type": "string",
+      "key": "BpHFeatString",
+      "title": "Featuring string",
+      "description": "How \"feat.\" is written in TITLE and ARTIST. 'Artist A, Artist B (no feat.)' puts all artists, including featured ones, comma-separated into ARTIST and removes feat. from TITLE. [Default: feat.]",
+      "choices": [
+        "keep as on Beatport",
+        "ft.",
+        "feat.",
+        "featuring",
+        "Artist A, Artist B (no feat.)"
+      ],
+      "default": "feat."
+    },
+    {
+      "type": "bool",
+      "key": "BpHFeatRemoveBrackets",
+      "title": "Remove brackets around feat.",
+      "description": "Title (feat. Artist) => Title feat. Artist [Default: on]",
+      "default": true
+    },
+    {
+      "type": "string",
+      "key": "BpHVAName",
+      "title": "ALBUMARTIST for releases with more than 6 artists",
+      "description": "Also sets COMPILATION to 1. '(leave empty)' writes no album artist. [Default: VA]",
+      "choices": [
+        "VA",
+        "Various Artists",
+        "(leave empty)"
+      ],
+      "default": "VA"
+    },
+    {
+      "type": "heading",
+      "title": "Key, genre, album"
+    },
+    {
+      "type": "string",
+      "key": "BpHKeyFormat",
+      "title": "INITIALKEY format",
+      "description": "Camelot 8A, Camelot padded 08A, Musical (A Minor), Musical short (Am), Open Key (1m). [Default: Camelot padded]",
+      "choices": [
+        "Camelot",
+        "Camelot padded",
+        "Musical",
+        "Musical short",
+        "Open Key"
+      ],
+      "default": "Camelot padded"
+    },
+    {
+      "type": "bool",
+      "key": "BpHKeyToComment",
+      "title": "Also write the key to COMMENT",
+      "description": "Handy for DJ software that shows the comment column. [Default: on]",
+      "default": true
+    },
+    {
+      "type": "string",
+      "key": "BpHGenreFormat",
+      "title": "GENRE format",
+      "description": "[Default: Genre / Sub-genre]",
+      "choices": [
+        "Genre / Sub-genre",
+        "Genre only",
+        "Sub-genre if present, else Genre"
+      ],
+      "default": "Genre / Sub-genre"
+    },
+    {
+      "type": "bool",
+      "key": "BpHGenreRename",
+      "title": "Rename House sub-styles",
+      "description": "'Progressive House' => 'House Progressive', 'Tech House' => 'House Tech' (Deep, Electro, Minimal, Progressive, Tech). [Default: on]",
+      "default": true
+    },
+    {
+      "type": "bool",
+      "key": "BpHCatalogInAlbum",
+      "title": "Append catalog number to ALBUM",
+      "description": "Album Name [CAT001] [Default: on]",
+      "default": true
+    },
+    {
+      "type": "bool",
+      "key": "BpHCatalogNoLabel",
+      "title": "Remove label name from catalog number",
+      "description": "Label Perlon: PERLON037, Perlon 037 or Perlon037 => 037 (case is ignored). Applies to the catalog fields and to ALBUM. [Default: off]",
+      "default": false
+    },
+    {
+      "type": "string",
+      "key": "BpHCatalogField",
+      "title": "Field for the catalog number",
+      "description": "[Default: CATALOG #]",
+      "choices": [
+        "CATALOG #",
+        "CATALOGNUMBER",
+        "both"
+      ],
+      "default": "CATALOG #"
+    },
+    {
+      "type": "heading",
+      "title": "Numbers and dates"
+    },
+    {
+      "type": "bool",
+      "key": "BpHTrackPadding",
+      "title": "Pad TRACK with a leading zero",
+      "description": "1 => 01 [Default: on]",
+      "default": true
+    },
+    {
+      "type": "bool",
+      "key": "BpHTrackAppendTotal",
+      "title": "Write TRACK as track/total",
+      "description": "01/10 [Default: on]",
+      "default": true
+    },
+    {
+      "type": "bool",
+      "key": "BpHTotalPadding",
+      "title": "Pad TOTALTRACKS with a leading zero",
+      "description": "[Default: on]",
+      "default": true
+    },
+    {
+      "type": "string",
+      "key": "BpHDateFormat",
+      "title": "DATE format",
+      "description": "[Default: YYYY-MM-DD]",
+      "choices": [
+        "YYYY-MM-DD",
+        "MMDD",
+        "DDMM"
+      ],
+      "default": "YYYY-MM-DD"
+    },
+    {
+      "type": "string",
+      "key": "BpHYearFormat",
+      "title": "YEAR format",
+      "description": "[Default: YYYY-MM-DD]",
+      "choices": [
+        "YYYY-MM-DD",
+        "DD-MM-YYYY",
+        "YYYY"
+      ],
+      "default": "YYYY-MM-DD"
+    },
+    {
+      "type": "heading",
+      "title": "Artwork and extra fields"
+    },
+    {
+      "type": "string",
+      "key": "BpHCoverSize",
+      "title": "Cover art",
+      "description": "[Default: 1400x1400]",
+      "choices": [
+        "1400x1400",
+        "Original upload",
+        "No cover"
+      ],
+      "default": "1400x1400"
+    },
+    {
+      "type": "bool",
+      "key": "BpHWriteBeatportFields",
+      "title": "Write BEATPORT_* id and URL fields",
+      "description": "BEATPORT_RELEASE_ID, BEATPORT_TRACK_ID, BEATPORT_TRACK_URL, BEATPORT_LABEL_URL, WWW. Needed for the 'Direct by ID/URL' lookups later. [Default: on]",
+      "default": true
+    },
+    {
+      "type": "bool",
+      "key": "BpHWriteExtras",
+      "title": "Write MEDIATYPE, RELEASETIME, DISCNUMBER, DISCTOTAL, STYLE",
+      "description": "Same extra fields the old v6 scripts wrote. [Default: on]",
+      "default": true
+    }
+  ]
+}
