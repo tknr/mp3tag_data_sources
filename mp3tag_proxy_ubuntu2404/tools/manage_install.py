@@ -16,6 +16,7 @@ import tempfile
 import urllib.request
 
 import build_sources
+import build_bandcamp
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
@@ -227,7 +228,8 @@ def install(args):
         elif not args.skip_login:
             print(f"Keeping saved Beatport account: {cfg['username']}")
         else:
-            print("Login skipped; Beatport lookups require an account.")
+            print("Login skipped; saved Beatport credentials are unchanged." if cfg.get("username")
+                  else "Login skipped; Beatport requires an account. Bandcamp does not.")
     except BaseException:
         if old:
             ctl("start", SOCKET, check=False)
@@ -239,9 +241,16 @@ def install(args):
     # Generate into a staging folder: do not mutate the supplied ZIP files.
     with tempfile.TemporaryDirectory(prefix="beatport-sources-") as tmp:
         build_sources.build(port, tmp)
+        build_bandcamp.build(port, tmp)
         for src in sorted(Path(tmp).iterdir()):
             dst = target / src.name
             data = src.read_bytes()
+            # Upgrading the working Beatport installation on the same port:
+            # preserve existing Beatport sources including user customizations.
+            if (src.name.startswith("Beatport Helper") and old.get("port") == port
+                    and src.name in old.get("files", {}) and dst.is_file()):
+                manifest[src.name] = old["files"][src.name]
+                continue
             if dst.is_file() and dst.read_bytes() != data:
                 backup.mkdir(parents=True, exist_ok=True, mode=0o700)
                 shutil.copy2(dst, backup / src.name)
@@ -249,6 +258,7 @@ def install(args):
             manifest[src.name] = digest(data)
     if backup.exists():
         print(f"Previous source files backed up to: {backup}")
+    atomic_write(HELPER.parent / "bandcamp_helper.py", (ROOT / "helper/bandcamp_helper.py").read_bytes(), 0o600)
     atomic_write(HELPER, (ROOT / "helper/beatport_helper.py").read_bytes(), 0o700)
     for name, contents in units_for(port).items():
         atomic_write(UNITS / name, contents.encode())
@@ -257,7 +267,7 @@ def install(args):
     ctl("daemon-reload")
     ctl("enable", "--now", SOCKET)
     print("Local health:", health(port))
-    print("Installation complete. Restart Mp3tag and choose Tag Sources > Beatport Helper.")
+    print("Installation complete. Restart Mp3tag and choose Tag Sources > Beatport Helper or Bandcamp.")
     print(f'Check: {PYTHON} "{HELPER}" status')
     print(f'Test:  {PYTHON} "{HELPER}" test "Lane 8 Brightest Lights"')
 
@@ -281,7 +291,7 @@ def uninstall(args):
         (CONFIG / "config.json").unlink(missing_ok=True)
     target = Path(state["sources_dir"])
     for name, expected in state.get("files", {}).items():
-        if Path(name).name != name or not name.startswith("Beatport Helper"):
+        if Path(name).name != name or not name.startswith(("Beatport Helper", "&Bandcamp#")):
             continue
         path = target / name
         if path.is_file() and digest(path.read_bytes()) == expected:
@@ -292,6 +302,7 @@ def uninstall(args):
         (UNITS / name).unlink(missing_ok=True)
     ctl("daemon-reload")
     HELPER.unlink(missing_ok=True)
+    (HELPER.parent / "bandcamp_helper.py").unlink(missing_ok=True)
     STATE.unlink(missing_ok=True)
     for folder in (APP, CONFIG):
         try:

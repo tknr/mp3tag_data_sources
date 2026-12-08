@@ -1,6 +1,6 @@
-# Beatport Helper for Mp3tag — Ubuntu 24.04.5 LTS
+# Beatport + Bandcamp Helper for Mp3tag — Ubuntu 24.04.5 LTS
 
-移植版 **1.2.0-ubuntu.2（API認証修正版・シンボリックリンク対応）**（2026-12-07）／元版 v1.2.0（crackbit、2026-12-06）
+移植版 **1.2.0-ubuntu.3（Bandcamp 0.5.2 統合・API認証修正版・シンボリックリンク対応）**（2026-12-08）／元版 v1.2.0（crackbit、2026-12-06）
 
 Ubuntu のデスクトップで Wine を通して Windows 版 Mp3tag を使用するための移植版です。Beatport のリリース・トラック・ジャケット画像などの情報を取得し、Mp3tag のタグソースとして利用します。Linux ネイティブの Mp3tag が必要なわけではありません。
 
@@ -12,9 +12,26 @@ Beatport Helper (Ubuntu / Python 3.12)
       | HTTPS: api.beatport.com/v4
       v
 Beatport catalog API
+
+The same local service also reads public Bandcamp search and release metadata.
 ```
 
-**検証状況:** 同梱の40件のオフラインテストは Debian 13 / Python 3.13.5 環境で成功しました。Ubuntu 24.04.5 / Python 3.12 実機、Wine 内の Mp3tag GUI、実アカウントによる Beatport API 認証、GNOME Keyring および実際の systemd ユーザーマネージャーとの結合試験は未実施です。初回は必ず音楽ファイルのコピーで試してください。
+**検証状況:** 同梱の58件のオフラインテストは Debian 13 / Python 3.13.5 環境で成功しました。Ubuntu 24.04.5 / Python 3.12 実機、Wine 内の Mp3tag GUI、実アカウントによる Beatport API 認証、GNOME Keyring および実際の systemd ユーザーマネージャーとの結合試験は未実施です。ユーザーからは前版 ubuntu.2 が実機で稼働したとの報告がありますが、本版の Bandcamp 実サイト接続・Mp3tag GUI は未検証です。初回は必ず音楽ファイルのコピーで試してください。
+
+## 既存の Beatport 認証修正版から更新する場合（推奨）
+
+Bandcamp 0.5.2 を追加しました。**すでに Beatport が動作している場合、アンインストールや再ログインは不要です。** Mp3tag を終了し、新しい ZIP を別フォルダへ展開して、以下の手順で更新してください。
+
+```bash
+cd ~/Downloads
+unzip Beatport-Helper-Ubuntu-24.04-bandcamp.zip -d beatport-bandcamp-update
+cd beatport-bandcamp-update/Beatport-Helper-Ubuntu-24.04
+bash install.sh --skip-login
+```
+
+既存の `installation.json` から Sources の実パスとポートを引き継ぎます。`--skip-login` は保存済みの認証情報を削除しません。必要に応じ `--sources-dir` で従来と同じ Wine 側の `data/sources` のリンクを指定してください。同じポートの既存 Beatport ファイル（manifest に登録されているもの）はそのまま維持します。変更前の Bandcamp ファイルはバックアップされます。
+
+Bandcamp の利用方法、制限、診断コマンドは **[BANDCAMP.md](BANDCAMP.md)** を参照してください。旧 Windows 専用プロキシは必要ありません。
 
 ## 1. 必要なもの
 
@@ -40,7 +57,7 @@ Mp3tag は一度起動して設定フォルダを作成し、完全に終了し�
 
 ```bash
 cd ~/Downloads
-unzip Beatport-Helper-Ubuntu-24.04-auth-fix.zip
+unzip Beatport-Helper-Ubuntu-24.04-bandcamp.zip
 cd Beatport-Helper-Ubuntu-24.04
 bash install.sh
 ```
@@ -91,7 +108,7 @@ Wine 側のユーザー名が Linux の `$USER` と異なる場合は実際の�
 
 リンクを介した場合でも実ディレクトリのパスを `installation.json` に保存します。再インストール時は同じ実ディレクトリを指すリンクを利用でき、引数を省略しても登録済みの場所を再利用します。リンク先を変更した場合は、先にアンインストールしてから新しいリンク先にインストールしてください。アンインストールは登録された場所を対象とし、リンク自体や他のタグソースは削除しません。
 
-認証修正版 1.2.0-ubuntu.2 は、前版のシンボリックリンク対応を含んでいます。今回はヘルパー本体、インストーラー、タグソースのバージョンが変更されているので、ZIP全体を使って更新してください。
+Bandcamp 統合版 1.2.0-ubuntu.3 は、前版のシンボリックリンク対応と認証修正を含みます。新しい Python モジュールもあるので、ZIP 全体を使って更新してください。
 
 ### ポートが競合する場合
 
@@ -99,9 +116,9 @@ Wine 側のユーザー名が Linux の `$USER` と異なる場合は実際の�
 bash install.sh --port 9800
 ```
 
-環境変数 `BEATPORT_HELPER_PORT=9800 bash install.sh` も利用できます。18個のタグソース関連ファイルを同じポートにそろえて再生成するため、手動で書き換える必要はありません。既存インストールの更新時は以前のポート・Sources フォルダを引き継ぎます。別の Mp3tag 設定フォルダに移す場合は一度アンインストールしてください。
+環境変数 `BEATPORT_HELPER_PORT=9800 bash install.sh` も利用できます。27個（Beatport 18個、Bandcamp 9個）のタグソース関連ファイルを同じポートにそろえて再生成するため、手動で書き換える必要はありません。既存インストールの更新時は以前のポート・Sources フォルダを引き継ぎます。別の Mp3tag 設定フォルダに移す場合は一度アンインストールしてください。
 
-ログインだけ後から行いたい場合は `bash install.sh --skip-login` が使用できます。その場合 `/health` は動きますが、Beatport の検索にはログインが必要です。既存の認証情報を更新する場合は `bash install.sh --relogin` を使用します。
+ログインだけ後から行いたい場合は `bash install.sh --skip-login` が使用できます。その場合 `/health` と Bandcamp は認証なしで利用できますが、Beatport の検索には有効な認証情報が必要です。既存の認証情報を更新する場合は `bash install.sh --relogin` を使用します。
 
 ### HTTP 403 が発生する場合（トークン認証）
 
@@ -244,6 +261,7 @@ systemctl --user start beatport-helper.socket
 # ZIP を展開したフォルダ内で実行
 python3 helper/beatport_helper.py login
 python3 tools/build_sources.py --port 9787
+python3 tools/build_bandcamp.py --port 9787
 # SOURCES は実際の設定フォルダに変更する
 SOURCES="$HOME/Apps/Mp3tag/data/sources"
 mkdir -p "$SOURCES"
@@ -270,7 +288,7 @@ bash uninstall.sh --purge-credentials   # 認証情報も削除
 bash uninstall.sh --keep-credentials    # 認証情報を保持
 ```
 
-インストールした18ファイルのうちハッシュが一致するもの、サービス、ヘルパーを削除します。変更したスクリプト、バックアップ、他のタグソース、Mp3tag の設定や楽曲ファイルは削除しません。バックアップは自動復元しません。必要なら内容を確認して手動で戻してください。
+インストールした27ファイル（Beatport 18、Bandcamp 9）のうちハッシュが一致するもの、サービス、ヘルパーを削除します。変更したスクリプト、バックアップ、他のタグソース、Mp3tag の設定や楽曲ファイルは削除しません。バックアップは自動復元しません。必要なら内容を確認して手動で戻してください。
 
 途中でインストールが失敗した場合は、原因を修正して再度 `bash install.sh` を実行してください。メタデータが存在しないのにユニットが残っているときは `systemctl --user stop beatport-helper.socket beatport-helper.service` を実行し、`~/.config/systemd/user/beatport-helper.{socket,service}` が本パッケージのものかを確認して、必要に応じて削除後 `systemctl --user daemon-reload` を実行してください。他のサービスは削除しないでください。
 
@@ -279,6 +297,7 @@ bash uninstall.sh --keep-credentials    # 認証情報を保持
 | パス | 内容 |
 |---|---|
 | `~/.local/share/beatport-helper/beatport_helper.py` | インストールされたヘルパー |
+| `~/.local/share/beatport-helper/bandcamp_helper.py` | Bandcamp 用公開メタデータアダプター |
 | `~/.config/beatport-helper/config.json` | ユーザー名・APIクライアントID等（パスワード・トークンは含まない） |
 | `~/.config/beatport-helper/installation.json` | ポート、Sources の場所、インストール済みファイルのハッシュ |
 | `~/.config/systemd/user/beatport-helper.socket` | ローカルのソケット |
@@ -295,6 +314,7 @@ bash uninstall.sh --keep-credentials    # 認証情報を保持
 ```bash
 python3 -m unittest discover -s tests -v
 python3 tools/build_sources.py --port 9787
+python3 tools/build_bandcamp.py --port 9787
 ```
 
 `TEST-RESULTS.txt`、`CHANGELOG.md`、元の英語 README `README.original.md` を同梱しています。

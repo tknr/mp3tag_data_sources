@@ -1,5 +1,13 @@
 # Change log
 
+## 1.2.0-ubuntu.3 (2026-12-08)
+
+- Integrate the supplied Bandcamp 0.5.2 sources: six search/direct sources, two parser includes and settings. Preserve original source files and credits in `bandcamp-original/`.
+- Add public Bandcamp autocomplete search and album/track JSON-LD metadata endpoints to the existing loopback service; no Bandcamp login or extra Windows proxy. Search dates are shown only when provided, and previews open the original public site.
+- Reuse the existing port, installation manifest, systemd user socket, symlink handling and Beatport credentials. Preserve registered Beatport source files on same-port upgrades; back up replaced Bandcamp sources.
+- Reject non-Bandcamp release URLs and redirects, never forward Beatport credentials, do not serve active upstream HTML, and report upstream HTTP errors without bypassing access controls.
+- Add 18 offline regression tests (58 total). Live Bandcamp requests could not be tested in the isolated environment (DNS unavailable); Wine/Mp3tag GUI also remains untested.
+
 ## 1.2.0-ubuntu.2 (2026-12-07)
 
 - Add `install.sh --token-login` and `beatport_helper.py login --token` for authorized catalog API token import, using hidden input and Secret Service. Validate catalog access before storing the token.

@@ -1,3 +1,5 @@
+# Ubuntu/Wine integration of the supplied Bandcamp 0.5.2 sources.
+# Original author credits and changelog retained.
 # Bandcamp Tag Source for Mp3tag
 #
 # Initial release by ms6676749.
@@ -5,13 +7,13 @@
 
 [Name]=Bandcamp Album URL
 [BasedOn]=bandcamp.com
-[AlbumUrl]=%s
+[AlbumUrl]=
 [WordSeparator]=%20
-[SearchBy]=URL||$ifgreater($strstr($if2(%www bandcamp%,%www%),.bandcamp.com/),0,$if2(%www bandcamp%,%www%),)||%s
-[Encoding]=utf-8
+[SearchBy]=URL||$ifgreater($strstr($if2(%www bandcamp%,%www%),.bandcamp.com/),0,$if2(%www bandcamp%,%www%),)||http://127.0.0.1:9787/bandcamp/page?url=%s
+[Encoding]=url-utf-8
 [Settings]=&Bandcamp#Settings.settings
 [MinAppVersionWin]=3.22
 [MinAppVersionMac]=1.8.6
-[Version]=0.5.1
+[Version]=0.5.2
 
 [Include]=&Bandcamp#ParserScriptAlbum.inc

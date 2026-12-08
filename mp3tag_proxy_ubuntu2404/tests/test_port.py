@@ -260,7 +260,7 @@ class PortTests(unittest.TestCase):
             m.install(args)
             self.assertTrue(m.HELPER.is_file())
             self.assertEqual(m.read_json(m.STATE)["port"], port)
-            self.assertEqual(len(m.read_json(m.STATE)["files"]), 18)
+            self.assertEqual(len(m.read_json(m.STATE)["files"]), 27)
             self.assertEqual(list((app / "backups").glob("*/Beatport Helper_Direct.inc"))[0].read_text(), "old custom script")
             # Reinstall with the same path and port; then edit one file.
             m.install(args)
@@ -293,7 +293,7 @@ class PortTests(unittest.TestCase):
             m.install(args)
             state = m.read_json(m.STATE)
             self.assertEqual(state["sources_dir"], str(target))
-            self.assertEqual(len(state["files"]), 18)
+            self.assertEqual(len(state["files"]), 27)
             self.assertTrue(all((alias / name).is_file() for name in state["files"]))
             self.assertEqual(list((app / "backups").glob("*/Beatport Helper_Direct.inc"))[0].read_text(), "old custom script")
             args.sources_dir = None

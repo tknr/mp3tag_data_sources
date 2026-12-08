@@ -53,7 +53,9 @@ import warnings
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "1.2.0-ubuntu.2"
+from bandcamp_helper import BandcampClient, BandcampError
+
+VERSION = "1.2.0-ubuntu.3"
 
 API_BASE = "https://api.beatport.com/v4"
 SITE = "https://www.beatport.com"
@@ -917,7 +919,8 @@ class Service:
 # --------------------------------------------------------------------------
 
 
-def make_handler(service: Service):
+def make_handler(service: Service, bandcamp=None):
+    bandcamp = bandcamp if bandcamp is not None else BandcampClient()
     class Handler(BaseHTTPRequestHandler):
         server_version = "BeatportHelper/" + VERSION
 
@@ -930,6 +933,16 @@ def make_handler(service: Service):
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _send_metadata_html(self, body):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; sandbox")
+            self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
             self.wfile.write(body)
 
@@ -959,6 +972,11 @@ def make_handler(service: Service):
                 if path in ("/", "/health"):
                     return self._send(200, {"ok": True, "version": VERSION,
                                             "logged_in": bool(service.client.username)})
+                if path == "/bandcamp/search":
+                    return self._send(200, bandcamp.search(qs.get("q", [""])[0], self.server.server_port))
+                if path == "/bandcamp/page":
+                    url = qs.get("url", [""])[0]
+                    return self._send_metadata_html(bandcamp.page(url))
                 m = re.fullmatch(r"/search/(releases|tracks)", path)
                 if m:
                     q = qs.get("q", [""])[0]
@@ -987,6 +1005,9 @@ def make_handler(service: Service):
                         url = mu.group(1) if mu else ""
                     return self._send(200, service.lookup(url))
                 return self._send(404, {"error": "unknown endpoint " + path})
+            except BandcampError as e:
+                log("Bandcamp error: %s" % e)
+                return self._send(e.status, {"error": str(e)})
             except BeatportError as e:
                 log("error: %s" % e)
                 return self._send(502 if (e.status or 0) != 404 else 404, {"error": str(e)})

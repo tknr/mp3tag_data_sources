@@ -1,3 +1,5 @@
+# Ubuntu/Wine integration of the supplied Bandcamp 0.5.2 sources.
+# Original author credits and changelog retained.
 [ParserScriptAlbum]=...
 #####################################################################
 #					A  L  B  U  M
@@ -6,16 +8,7 @@
 #DebugWriteInput "bandcamp-album-input.out"
 #Debug "ON" "bandcamp-album-debug.out"
 
-# Check for Bandcamp URL
-Use "%CurrentUrl%"
-RegexpReplace "^https?://.*?(bandcamp\.com/).*" "$1"
-ifnot "bandcamp.com"
-	Set "<Error>" "No Bandcamp URL %CurrentUrl%"
-	OutputTo "<Fatal>"
-	# force abort
-	json "ON" "current"
-EndIf
-
+# Destination URL is validated by the local helper.
 # Extract embedded JSON data
 FindLine "<script type=\"application/ld+json\">" 1 1
 If ""

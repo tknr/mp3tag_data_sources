@@ -15,7 +15,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "beatport-scripts")
 
-VERSION = "1.2.0-ubuntu.2"
+VERSION = "1.2.0-ubuntu.3"
 GROUP = "Beatport Helper"          # name of the submenu in Mp3tag's Tag Sources menu
 NAME = f"Beatport Helper (Ubuntu/Wine, API v4) v{VERSION}"
 SETTINGS_FILE = f"{GROUP}#~USER SETTINGS.settings"
