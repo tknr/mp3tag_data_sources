@@ -1,0 +1,3 @@
+# Ubuntu/Wine integration. Original credits and settings retained; see original README.
+[SearchBy]=Traxsource ID||$trim(%TRAXSOURCE_TITLEID%)||http://127.0.0.1:9787/traxsource/title/%s
+[Include]=Traxsource by Jordi & Claude#RELEASE Direct by ID.inc

@@ -1,7 +1,7 @@
 # Bandcamp 0.5.2 — Ubuntu / Wine 統合版
 
 対象: Ubuntu 24.04.5 LTS / Python 3.12 / Windows Mp3tag 3.26 以降 (Wine)。
-Beatport Helper 1.2.0-ubuntu.3 の一部です。Bandcamp だけのためにアカウント・パスワード・API トークン・追加の pip パッケージは不要です。Beatport の認証情報は Bandcamp に送信しません。
+Beatport Helper 1.2.0-ubuntu.4 の一部です。Bandcamp だけのためにアカウント・パスワード・API トークン・追加の pip パッケージは不要です。Beatport の認証情報は Bandcamp に送信しません。
 
 ## 1. 既存の動作環境に追加
 
@@ -9,8 +9,8 @@ Mp3tag を終了し、ZIP を別のディレクトリに展開してください
 
 ```bash
 cd ~/Downloads
-unzip Beatport-Helper-Ubuntu-24.04-bandcamp.zip -d beatport-bandcamp-update
-cd beatport-bandcamp-update/Beatport-Helper-Ubuntu-24.04
+unzip Beatport-Helper-Ubuntu-24.04-four-sites.zip -d mp3tag-four-sites
+cd mp3tag-four-sites/Beatport-Helper-Ubuntu-24.04
 bash install.sh --skip-login
 ```
 
@@ -20,7 +20,7 @@ bash install.sh --skip-login
 bash install.sh --skip-login --sources-dir "$HOME/.wine64/drive_c/users/$USER/AppData/Roaming/Mp3tag/data/sources"
 ```
 
-Linux と Wine のユーザー名が違う場合は `$USER` の部分を Wine のユーザー名に置き換えます。シンボリックリンクはそのまま維持します。sudo は付けないでください。既存の Beatport トークン・パスワード・設定ファイルには変更を加えません。同じポートの登録済み Beatport タグソースは上書きしません。既存の Bandcamp ソースが異なる内容の場合は `~/.local/share/beatport-helper/backups/` にバックアップして置き換えます。インストール後に Mp3tag を再起動してください。
+Linux と Wine のユーザー名が違う場合は `$USER` の部分を Wine のユーザー名に置き換えます。シンボリックリンクはそのまま維持します。sudo は付けないでください。既存の Beatport トークン・パスワード・設定ファイルには変更を加えません。同じポートの登録済み Beatport タグソースは上書きしません。登録済みの同一ポートの Bandcamp ソースは維持します。それ以外で既存の Bandcamp ソースが異なる内容の場合は `~/.local/share/beatport-helper/backups/` にバックアップして置き換えます。インストール後に Mp3tag を再起動してください。
 
 ## 2. Tag Sources > Bandcamp
 
@@ -83,7 +83,7 @@ journalctl --user -u beatport-helper.service -n 80 --no-pager
 
 ## 5. テストとクレジット
 
-同梱テスト 58 件（旧版 40 + Bandcamp 18）を Debian 13 / Python 3.13.5 で検証。実際の Bandcamp への疎通は検証環境の DNS が利用できず未確認です。Ubuntu 24.04.5 実機、Wine/Mp3tag のパーサー実行、実際の systemd / Keyring は今回の検証範囲外です。最初は音楽ファイルのコピーでお試しください。
+同梱テスト 81 件（旧版 58 + SoundCloud・Traxsource 23）を Debian 13 / Python 3.13.5 で検証。本版での実際の Bandcamp への疎通は検証環境の DNS が利用できず未確認です。前版 ubuntu.3 はユーザーの Mp3tag で動作確認済みです。Ubuntu 24.04.5 実機、Wine/Mp3tag のパーサー実行、実際の systemd / Keyring は今回の検証範囲外です。最初は音楽ファイルのコピーでお試しください。
 
 - `bandcamp-original/`: 添付の Bandcamp 0.5.2（変更なし、原作者のクレジットおよび CHANGELOG 含む）
 - `bandcamp-scripts/`: デフォルトポートの変換済みソース

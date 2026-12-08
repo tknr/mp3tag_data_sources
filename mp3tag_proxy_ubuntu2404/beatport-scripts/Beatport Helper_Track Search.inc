@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------------------
-#  Beatport Helper (Ubuntu/Wine, API v4) v1.2.0-ubuntu.3
+#  Beatport Helper (Ubuntu/Wine, API v4) v1.2.0-ubuntu.6
 #  Reads Beatport data through the local Beatport Helper service, which uses
 #  Beatport's official API (api.beatport.com/v4) with your own Beatport login.
 #  The helper must be running: see README.md (install.sh sets it up).
@@ -7,7 +7,7 @@
 #  stevehero's Beatport v6 scripts (no code taken from them).
 # ----------------------------------------------------------------------------
 
-[Name]=Beatport Helper (Ubuntu/Wine, API v4) v1.2.0-ubuntu.3
+[Name]=Beatport Helper (Ubuntu/Wine, API v4) v1.2.0-ubuntu.6
 [BasedOn]=https://www.beatport.com
 [MinAppVersionWin]=3.26
 [Settings]=Beatport Helper#~USER SETTINGS.settings

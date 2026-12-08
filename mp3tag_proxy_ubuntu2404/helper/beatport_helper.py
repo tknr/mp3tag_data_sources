@@ -54,8 +54,12 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from bandcamp_helper import BandcampClient, BandcampError
+from public_music import MusicError
+from soundcloud_helper import SoundCloudClient
+from traxsource_helper import (TraxsourceClient, TraxsourceAccessError, MAX_BROWSER_REQUEST,
+                               browser_token_matches, import_browser_page)
 
-VERSION = "1.2.0-ubuntu.3"
+VERSION = "1.2.0-ubuntu.6"
 
 API_BASE = "https://api.beatport.com/v4"
 SITE = "https://www.beatport.com"
@@ -919,8 +923,10 @@ class Service:
 # --------------------------------------------------------------------------
 
 
-def make_handler(service: Service, bandcamp=None):
+def make_handler(service: Service, bandcamp=None, soundcloud=None, traxsource=None):
     bandcamp = bandcamp if bandcamp is not None else BandcampClient()
+    soundcloud = soundcloud if soundcloud is not None else SoundCloudClient()
+    traxsource = traxsource if traxsource is not None else TraxsourceClient()
     class Handler(BaseHTTPRequestHandler):
         server_version = "BeatportHelper/" + VERSION
 
@@ -954,6 +960,51 @@ def make_handler(service: Service, bandcamp=None):
             name = host.rsplit(":", 1)[0] if host.count(":") == 1 else host
             return name in ("127.0.0.1", "localhost")
 
+        def do_POST(self):  # noqa: N802
+            # Dedicated write endpoint; ordinary Mp3tag GET routes are unchanged.
+            # Do not enable CORS for websites or accept credentials in the URL.
+            if not self._host_ok() or self.client_address[0] != "127.0.0.1":
+                return self._send(403, {"error": "forbidden host"})
+            if self.path != "/traxsource/browser-import":
+                return self._send(404, {"error": "unknown endpoint"})
+            origin = self.headers.get("Origin")
+            if origin and not re.fullmatch(r"moz-extension://[a-zA-Z0-9-]+", origin):
+                return self._send(403, {"error": "forbidden origin"})
+            # Firefox extension pages with host permissions can use privileged fetch;
+            # ordinary site pages are not allowed to use this endpoint.
+            if (self.headers.get("Sec-Fetch-Site") == "cross-site" and not origin
+                    and not self.headers.get("Authorization")):
+                return self._send(403, {"error": "forbidden origin"})
+            try:
+                if (len(self.headers.get_all("Authorization", [])) != 1 or
+                        not browser_token_matches(self.headers.get("Authorization"))):
+                    return self._send(403, {"error": "Traxsource browser import not paired or token invalid"})
+                if (self.headers.get_content_type() != "application/json" or
+                        self.headers.get("Transfer-Encoding") is not None or
+                        len(self.headers.get_all("Content-Length", [])) != 1):
+                    return self._send(400, {"error": "expected bounded JSON request"})
+                length = self.headers.get("Content-Length", "")
+                if not re.fullmatch(r"[0-9]{1,10}", length):
+                    return self._send(400, {"error": "invalid content length"})
+                n = int(length)
+                if not 0 < n <= MAX_BROWSER_REQUEST:
+                    return self._send(413, {"error": "browser import too large or empty"})
+                raw = self.rfile.read(n)
+                if len(raw) != n:
+                    return self._send(400, {"error": "incomplete request"})
+                payload = json.loads(raw.decode("utf-8"))
+                if traxsource.store is None:
+                    return self._send(503, {"error": "Traxsource import store unavailable"})
+                result = import_browser_page(traxsource.store, payload)
+                log("Traxsource browser import saved (" + result["kind"] + ")")
+                return self._send(200, result)
+            except MusicError as exc:
+                return self._send(exc.status, {"error": str(exc)})
+            except (ValueError, RecursionError, UnicodeError):
+                return self._send(400, {"error": "invalid browser import data"})
+            except (OSError, TimeoutError):
+                return self._send(500, {"error": "local browser import failed"})
+
         def do_GET(self):  # noqa: N802
             if not self._host_ok():
                 return self._send(403, {"error": "forbidden host"})
@@ -977,6 +1028,16 @@ def make_handler(service: Service, bandcamp=None):
                 if path == "/bandcamp/page":
                     url = qs.get("url", [""])[0]
                     return self._send_metadata_html(bandcamp.page(url))
+                if path == "/soundcloud/search":
+                    return self._send(200, soundcloud.search(qs.get("q", [""])[0], self.server.server_port))
+                if path == "/soundcloud/page":
+                    return self._send(200, soundcloud.page(qs.get("url", [""])[0]))
+                m = re.fullmatch(r"/traxsource/search/(tracks|titles)", path)
+                if m:
+                    return self._send(200, traxsource.search(m.group(1), qs.get("q", [""])[0], self.server.server_port))
+                m = re.fullmatch(r"/traxsource/(track|title)/([^/]+)", path)
+                if m:
+                    return self._send(200, traxsource.page(m.group(1), m.group(2)))
                 m = re.fullmatch(r"/search/(releases|tracks)", path)
                 if m:
                     q = qs.get("q", [""])[0]
@@ -1005,6 +1066,13 @@ def make_handler(service: Service, bandcamp=None):
                         url = mu.group(1) if mu else ""
                     return self._send(200, service.lookup(url))
                 return self._send(404, {"error": "unknown endpoint " + path})
+            except TraxsourceAccessError as e:
+                log("Traxsource access error: %s" % e)
+                return self._send(e.status, {"error": str(e), "browser_url": e.browser_url,
+                                             "retry_after_seconds": e.retry_after})
+            except MusicError as e:
+                log("Public catalog error: %s" % e)
+                return self._send(e.status, {"error": str(e)})
             except BandcampError as e:
                 log("Bandcamp error: %s" % e)
                 return self._send(e.status, {"error": str(e)})

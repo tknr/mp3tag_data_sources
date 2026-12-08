@@ -208,7 +208,7 @@ class InstallerAuthTests(unittest.TestCase):
             else:
                 m.install(args)
                 self.assertTrue(m.HELPER.is_file())
-                self.assertEqual(len(list(target.iterdir())), 27)
+                self.assertEqual(len(list(target.iterdir())), 45)
             self.assertTrue(alias.is_symlink())
             self.assertEqual(run.call_args.args[-4:], ("login", "--token", "--client-id", "fixture-client"))
             self.assertFalse(run.call_args.kwargs["check"])

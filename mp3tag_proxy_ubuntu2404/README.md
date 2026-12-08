@@ -1,6 +1,6 @@
-# Beatport + Bandcamp Helper for Mp3tag — Ubuntu 24.04.5 LTS
+# Beatport + Bandcamp + SoundCloud + Traxsource Helper for Mp3tag — Ubuntu 24.04.5 LTS
 
-移植版 **1.2.0-ubuntu.3（Bandcamp 0.5.2 統合・API認証修正版・シンボリックリンク対応）**（2026-12-08）／元版 v1.2.0（crackbit、2026-12-06）
+移植版 **1.2.0-ubuntu.6（Traxsource Firefox 連携）**（2026-12-08）／元版 v1.2.0（crackbit、2026-12-06）
 
 Ubuntu のデスクトップで Wine を通して Windows 版 Mp3tag を使用するための移植版です。Beatport のリリース・トラック・ジャケット画像などの情報を取得し、Mp3tag のタグソースとして利用します。Linux ネイティブの Mp3tag が必要なわけではありません。
 
@@ -13,30 +13,35 @@ Beatport Helper (Ubuntu / Python 3.12)
       v
 Beatport catalog API
 
-The same local service also reads public Bandcamp search and release metadata.
+The same local service also reads public Bandcamp, SoundCloud and Traxsource metadata.
 ```
 
-**検証状況:** 同梱の58件のオフラインテストは Debian 13 / Python 3.13.5 環境で成功しました。Ubuntu 24.04.5 / Python 3.12 実機、Wine 内の Mp3tag GUI、実アカウントによる Beatport API 認証、GNOME Keyring および実際の systemd ユーザーマネージャーとの結合試験は未実施です。ユーザーからは前版 ubuntu.2 が実機で稼働したとの報告がありますが、本版の Bandcamp 実サイト接続・Mp3tag GUI は未検証です。初回は必ず音楽ファイルのコピーで試してください。
+**検証状況:** Debian 13 / Python 3.13 のオフラインテスト103件と Chromium の模擬 DOM 8ケース成功。Beatport、Bandcamp、SoundCloud は前版までにユーザーの Ubuntu/Wine/Mp3tag 環境で動作確認済みです。Traxsource はユーザー環境で Python の直接取得が HTTP 403、Firefox の検索ページは正常表示と報告されています。本版では Firefox で利用者が開いた公開カタログページの許可された情報をボタン操作で取り込めます。オンライン403の解除ではありません。未署名の Firefox アドオンは一時読み込みが必要です。Firefox 実機・実サイト DOM・Mp3tag GUI は未検証です。詳しくは [TRAXSOURCE-FIREFOX.md](TRAXSOURCE-FIREFOX.md)。従来のファイル取り込みは [TRAXSOURCE-403.md](TRAXSOURCE-403.md)。
 
-## 既存の Beatport 認証修正版から更新する場合（推奨）
+## 既存の Beatport・Bandcamp 統合版から更新する場合（推奨）
 
-Bandcamp 0.5.2 を追加しました。**すでに Beatport が動作している場合、アンインストールや再ログインは不要です。** Mp3tag を終了し、新しい ZIP を別フォルダへ展開して、以下の手順で更新してください。
+**再ログインやアンインストールは不要です。** Mp3tag を終了し、新しい ZIP を別フォルダに展開して実行します。
 
 ```bash
 cd ~/Downloads
-unzip Beatport-Helper-Ubuntu-24.04-bandcamp.zip -d beatport-bandcamp-update
-cd beatport-bandcamp-update/Beatport-Helper-Ubuntu-24.04
+unzip Beatport-Helper-Ubuntu-24.04-traxsource-firefox.zip -d mp3tag-traxsource-firefox
+cd mp3tag-traxsource-firefox/Beatport-Helper-Ubuntu-24.04
 bash install.sh --skip-login
 ```
 
-既存の `installation.json` から Sources の実パスとポートを引き継ぎます。`--skip-login` は保存済みの認証情報を削除しません。必要に応じ `--sources-dir` で従来と同じ Wine 側の `data/sources` のリンクを指定してください。同じポートの既存 Beatport ファイル（manifest に登録されているもの）はそのまま維持します。変更前の Bandcamp ファイルはバックアップされます。
+保存済みのポート、Sources の実パス、Beatport の認証情報を引き継ぎます。同じポートの登録済みタグソースは維持し、新規ソースを追加します。変更が必要な同名ソースはバックアップします。sudo は不要です。
 
-Bandcamp の利用方法、制限、診断コマンドは **[BANDCAMP.md](BANDCAMP.md)** を参照してください。旧 Windows 専用プロキシは必要ありません。
+```bash
+# Sources を明示する場合（Wine のユーザー名が異なる場合は変更）
+bash install.sh --skip-login --sources-dir "$HOME/.wine64/drive_c/users/$USER/AppData/Roaming/Mp3tag/data/sources"
+```
+
+Bandcamp は **[BANDCAMP.md](BANDCAMP.md)**、SoundCloud と Traxsource は **[SOUNDCLOUD-TRAXSOURCE.md](SOUNDCLOUD-TRAXSOURCE.md)** を参照してください。Windows 専用プロキシは必要ありません。
 
 ## 1. 必要なもの
 
 - Ubuntu 24.04.5 LTS Desktop（通常のデスクトップログインセッション）
-- Wine 上で動作する Windows 版 Mp3tag **3.26 以降**。現在利用している Mp3tag が動いていれば Wine を入れ直す必要はありません。Wine のバージョンによっては Mp3tag の起動・通信に問題が出るため、必要に応じて Wine を更新してください。
+- Wine 上で動作する Windows 版 Mp3tag **3.33 以降**（SoundCloud の添付ソースの最小バージョン。その他は 3.26 以降）。現在利用している Mp3tag が動いていれば Wine を入れ直す必要はありません。Wine のバージョンによっては Mp3tag の起動・通信に問題が出るため、必要に応じて Wine を更新してください。
 - Python 3.12（Ubuntu 24.04 標準の `/usr/bin/python3`）
 - systemd のユーザーセッション、Secret Service（GNOME Keyring など）、Beatport アカウント、インターネット接続
 
@@ -108,7 +113,7 @@ Wine 側のユーザー名が Linux の `$USER` と異なる場合は実際の�
 
 リンクを介した場合でも実ディレクトリのパスを `installation.json` に保存します。再インストール時は同じ実ディレクトリを指すリンクを利用でき、引数を省略しても登録済みの場所を再利用します。リンク先を変更した場合は、先にアンインストールしてから新しいリンク先にインストールしてください。アンインストールは登録された場所を対象とし、リンク自体や他のタグソースは削除しません。
 
-Bandcamp 統合版 1.2.0-ubuntu.3 は、前版のシンボリックリンク対応と認証修正を含みます。新しい Python モジュールもあるので、ZIP 全体を使って更新してください。
+4サイト統合版 1.2.0-ubuntu.6 は、前版のシンボリックリンク対応と認証修正を含みます。新しい Python モジュールもあるので、ZIP 全体を使って更新してください。
 
 ### ポートが競合する場合
 
@@ -116,9 +121,9 @@ Bandcamp 統合版 1.2.0-ubuntu.3 は、前版のシンボリックリンク対�
 bash install.sh --port 9800
 ```
 
-環境変数 `BEATPORT_HELPER_PORT=9800 bash install.sh` も利用できます。27個（Beatport 18個、Bandcamp 9個）のタグソース関連ファイルを同じポートにそろえて再生成するため、手動で書き換える必要はありません。既存インストールの更新時は以前のポート・Sources フォルダを引き継ぎます。別の Mp3tag 設定フォルダに移す場合は一度アンインストールしてください。
+環境変数 `BEATPORT_HELPER_PORT=9800 bash install.sh` も利用できます。45個（Beatport 18個、Bandcamp 9個、SoundCloud 5個、Traxsource 13個）のタグソース関連ファイルを同じポートにそろえて再生成するため、手動で書き換える必要はありません。既存インストールの更新時は以前のポート・Sources フォルダを引き継ぎます。別の Mp3tag 設定フォルダに移す場合は一度アンインストールしてください。
 
-ログインだけ後から行いたい場合は `bash install.sh --skip-login` が使用できます。その場合 `/health` と Bandcamp は認証なしで利用できますが、Beatport の検索には有効な認証情報が必要です。既存の認証情報を更新する場合は `bash install.sh --relogin` を使用します。
+ログインだけ後から行いたい場合は `bash install.sh --skip-login` が使用できます。その場合 `/health` と Bandcamp・SoundCloud・Traxsource は認証なしで利用できますが、Beatport の検索には有効な認証情報が必要です。既存の認証情報を更新する場合は `bash install.sh --relogin` を使用します。
 
 ### HTTP 403 が発生する場合（トークン認証）
 
@@ -262,11 +267,12 @@ systemctl --user start beatport-helper.socket
 python3 helper/beatport_helper.py login
 python3 tools/build_sources.py --port 9787
 python3 tools/build_bandcamp.py --port 9787
+python3 tools/build_extra.py --port 9787
 # SOURCES は実際の設定フォルダに変更する
 SOURCES="$HOME/Apps/Mp3tag/data/sources"
 mkdir -p "$SOURCES"
 # 既存の同名ファイルがあれば先にバックアップする
-cp -i beatport-scripts/* "$SOURCES/"
+cp -i beatport-scripts/* bandcamp-scripts/* extra-scripts/* "$SOURCES/"
 python3 helper/beatport_helper.py --port 9787 serve
 ```
 
@@ -288,7 +294,7 @@ bash uninstall.sh --purge-credentials   # 認証情報も削除
 bash uninstall.sh --keep-credentials    # 認証情報を保持
 ```
 
-インストールした27ファイル（Beatport 18、Bandcamp 9）のうちハッシュが一致するもの、サービス、ヘルパーを削除します。変更したスクリプト、バックアップ、他のタグソース、Mp3tag の設定や楽曲ファイルは削除しません。バックアップは自動復元しません。必要なら内容を確認して手動で戻してください。
+インストールした45ファイル（Beatport 18、Bandcamp 9、SoundCloud 5、Traxsource 13）のうちハッシュが一致するもの、サービス、ヘルパーを削除します。変更したスクリプト、バックアップ、他のタグソース、Mp3tag の設定や楽曲ファイルは削除しません。バックアップは自動復元しません。必要なら内容を確認して手動で戻してください。
 
 途中でインストールが失敗した場合は、原因を修正して再度 `bash install.sh` を実行してください。メタデータが存在しないのにユニットが残っているときは `systemctl --user stop beatport-helper.socket beatport-helper.service` を実行し、`~/.config/systemd/user/beatport-helper.{socket,service}` が本パッケージのものかを確認して、必要に応じて削除後 `systemctl --user daemon-reload` を実行してください。他のサービスは削除しないでください。
 
@@ -298,6 +304,7 @@ bash uninstall.sh --keep-credentials    # 認証情報を保持
 |---|---|
 | `~/.local/share/beatport-helper/beatport_helper.py` | インストールされたヘルパー |
 | `~/.local/share/beatport-helper/bandcamp_helper.py` | Bandcamp 用公開メタデータアダプター |
+| `~/.local/share/beatport-helper/{soundcloud_helper,traxsource_helper,public_music}.py` | 新規2サイトの公開メタデータ処理と通信共通部 |
 | `~/.config/beatport-helper/config.json` | ユーザー名・APIクライアントID等（パスワード・トークンは含まない） |
 | `~/.config/beatport-helper/installation.json` | ポート、Sources の場所、インストール済みファイルのハッシュ |
 | `~/.config/systemd/user/beatport-helper.socket` | ローカルのソケット |
@@ -315,6 +322,7 @@ bash uninstall.sh --keep-credentials    # 認証情報を保持
 python3 -m unittest discover -s tests -v
 python3 tools/build_sources.py --port 9787
 python3 tools/build_bandcamp.py --port 9787
+python3 tools/build_extra.py --port 9787
 ```
 
 `TEST-RESULTS.txt`、`CHANGELOG.md`、元の英語 README `README.original.md` を同梱しています。
@@ -323,6 +331,7 @@ python3 tools/build_bandcamp.py --port 9787
 
 - crackbit: 元の Beatport Helper for Mp3tag v1.2.0（2026-12-06）。[元の公開投稿](https://community.mp3tag.de/t/ws-beatport-com-by-stevehero-release-single-track-artwork-tagging/12568/1380)
 - stevehero: Beatport v6 タグソースのフィールド構成と設定の着想。元版は stevehero のコードを流用していません。
+- Jordi & Claude / LNDN / Audioman2000 / Florian: 添付の SoundCloud v2.28。Jordi & Claude / Will Remainunknown: 添付の Traxsource v3.0。元ファイル・クレジットは各 `*-original/` に保持。
 - The_Zhu: Windows 向け Mp3tag Proxy および関連調査。
 - beets-beatport4 (Samik081): Beatport API v4 ログイン方法の資料。
 - [Mp3tag タグソース開発ドキュメント](https://docs.mp3tag.de/tag-sources/development/)、[Windows 版の設定フォルダ](https://docs.mp3tag.de/getting-started/installation/)。

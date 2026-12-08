@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>Traxsource Import</title><link rel="stylesheet" href="popup.css"></head>
+<body><h1>Traxsource Import</h1><p>Firefoxで開いた公開カタログページの楽曲情報だけを、このPCのMp3tagヘルパーへ登録します。</p>
+<label for="port">ローカルポート</label><input id="port" type="number" min="1024" max="65535" value="9787">
+<label for="token">ローカル接続トークン（初回のみ）</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="browser-token の出力">
+<label class="check"><input id="remember" type="checkbox" checked> このFirefox内に接続設定を保存</label>
+<button id="import" disabled>表示中のページを登録</button><button id="forget" class="secondary" disabled>接続設定を消去</button>
+<p id="status" role="status" aria-live="polite">準備中...</p><p class="small">検索結果と、選んだ曲の詳細ページをそれぞれ登録してください。Beatportのトークンやパスワードは入力しないでください。</p>
+<script src="capture.js"></script><script src="popup.js"></script></body></html>

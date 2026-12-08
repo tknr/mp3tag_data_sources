@@ -1,0 +1,3 @@
+# Ubuntu/Wine integration. Original credits and settings retained; see original README.
+[SearchBy]=Query||$regexp($trim($regexp($regexp(%title%,'\boriginal\b|\bextended\b',),'\brework\b|\bextended\b|\boriginal\b|\bOriginal\b|\bVocal\b|\bExtended\b|\bRemix\b|\bmix\b|\bremix\b|[()]|&| vinyl | web |\b vocal\b|\bThe \b|\b the\b|\b edit\b| www|\s+ ', )),'\,',' ')||%s
+[Include]=Traxsource by Jordi & Claude#TRACK Search.inc

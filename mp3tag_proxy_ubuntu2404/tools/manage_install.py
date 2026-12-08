@@ -17,6 +17,7 @@ import urllib.request
 
 import build_sources
 import build_bandcamp
+import build_extra
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
@@ -229,7 +230,7 @@ def install(args):
             print(f"Keeping saved Beatport account: {cfg['username']}")
         else:
             print("Login skipped; saved Beatport credentials are unchanged." if cfg.get("username")
-                  else "Login skipped; Beatport requires an account. Bandcamp does not.")
+                  else "Login skipped; Beatport requires an account. Bandcamp, SoundCloud and Traxsource do not.")
     except BaseException:
         if old:
             ctl("start", SOCKET, check=False)
@@ -242,12 +243,13 @@ def install(args):
     with tempfile.TemporaryDirectory(prefix="beatport-sources-") as tmp:
         build_sources.build(port, tmp)
         build_bandcamp.build(port, tmp)
+        build_extra.build(port, tmp)
         for src in sorted(Path(tmp).iterdir()):
             dst = target / src.name
             data = src.read_bytes()
             # Upgrading the working Beatport installation on the same port:
             # preserve existing Beatport sources including user customizations.
-            if (src.name.startswith("Beatport Helper") and old.get("port") == port
+            if (src.name.startswith(("Beatport Helper", "&Bandcamp#", "&SoundCloud WS V2.28#", "SoundCloud WS V2.28", "&Traxsource by Jordi & Claude#", "Traxsource by Jordi & Claude#")) and old.get("port") == port
                     and src.name in old.get("files", {}) and dst.is_file()):
                 manifest[src.name] = old["files"][src.name]
                 continue
@@ -258,7 +260,8 @@ def install(args):
             manifest[src.name] = digest(data)
     if backup.exists():
         print(f"Previous source files backed up to: {backup}")
-    atomic_write(HELPER.parent / "bandcamp_helper.py", (ROOT / "helper/bandcamp_helper.py").read_bytes(), 0o600)
+    for module in ("bandcamp_helper.py", "public_music.py", "soundcloud_helper.py", "traxsource_helper.py"):
+        atomic_write(HELPER.parent / module, (ROOT / "helper" / module).read_bytes(), 0o600)
     atomic_write(HELPER, (ROOT / "helper/beatport_helper.py").read_bytes(), 0o700)
     for name, contents in units_for(port).items():
         atomic_write(UNITS / name, contents.encode())
@@ -267,7 +270,7 @@ def install(args):
     ctl("daemon-reload")
     ctl("enable", "--now", SOCKET)
     print("Local health:", health(port))
-    print("Installation complete. Restart Mp3tag and choose Tag Sources > Beatport Helper or Bandcamp.")
+    print("Installation complete. Restart Mp3tag and choose Tag Sources > Beatport Helper, Bandcamp, SoundCloud or Traxsource.")
     print(f'Check: {PYTHON} "{HELPER}" status')
     print(f'Test:  {PYTHON} "{HELPER}" test "Lane 8 Brightest Lights"')
 
@@ -291,7 +294,7 @@ def uninstall(args):
         (CONFIG / "config.json").unlink(missing_ok=True)
     target = Path(state["sources_dir"])
     for name, expected in state.get("files", {}).items():
-        if Path(name).name != name or not name.startswith(("Beatport Helper", "&Bandcamp#")):
+        if Path(name).name != name or not name.startswith(("Beatport Helper", "&Bandcamp#", "&SoundCloud WS V2.28#", "SoundCloud WS V2.28", "&Traxsource by Jordi & Claude#", "Traxsource by Jordi & Claude#")):
             continue
         path = target / name
         if path.is_file() and digest(path.read_bytes()) == expected:
@@ -302,8 +305,10 @@ def uninstall(args):
         (UNITS / name).unlink(missing_ok=True)
     ctl("daemon-reload")
     HELPER.unlink(missing_ok=True)
-    (HELPER.parent / "bandcamp_helper.py").unlink(missing_ok=True)
+    for module in ("bandcamp_helper.py", "public_music.py", "soundcloud_helper.py", "traxsource_helper.py"):
+        (HELPER.parent / module).unlink(missing_ok=True)
     STATE.unlink(missing_ok=True)
+    (CONFIG / "traxsource-browser-token").unlink(missing_ok=True)
     for folder in (APP, CONFIG):
         try:
             folder.rmdir()  # Never delete backups or retained credentials/config.

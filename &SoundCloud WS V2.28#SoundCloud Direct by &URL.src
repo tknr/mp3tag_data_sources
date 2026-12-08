@@ -1,0 +1,3 @@
+# Ubuntu/Wine integration. Original credits and settings retained; see original README.
+[SearchBy]=SoundCloud track URL||%www%||http://127.0.0.1:9787/soundcloud/page?url=%s
+[Include]=SoundCloud WS V2.28 Direct.inc

@@ -1,5 +1,27 @@
 # Change log
 
+## 1.2.0-ubuntu.6 (2026-12-08)
+
+- Add a user-initiated Firefox WebExtension for importing authorized metadata from the visible catalog DOM; no automated site navigation, cookie access or upstream requests. The unsigned add-on must be temporarily loaded.
+- Add the dedicated loopback POST /traxsource/browser-import with a separate revocable per-user token, bounded JSON input and URL validation. No cross-origin permission for web pages; store normalized metadata only.
+- Preserve all existing GET routes, saved imports, credentials, sources and symlinks. Existing manual HTML import remains supported.
+- Add 10 offline tests (103 total), plus 8 synthetic Chromium DOM cases. Actual Firefox, live site markup, Wine and Ubuntu desktop remain unverified; no claim that upstream HTTP 403 is fixed.
+
+## 1.2.0-ubuntu.5 (2026-12-08)
+
+- Traxsource 401/403/429: return the exact browser URL and a retry cooldown, without changing the upstream access policy.
+- Add explicit offline HTML import and removal commands for authorized, user-saved catalog pages. Store only normalized metadata, not HTML, cookies or credentials. Search snapshots are keyed by query/type, details by ID; local URLs follow the current port.
+- Keep registered same-port sources, Beatport credentials, Bandcamp and SoundCloud implementations unchanged.
+- Add 12 tests (93 total). Real Traxsource access remains unverified and this does not remove an upstream block.
+
+## 1.2.0-ubuntu.4 (2026-12-08)
+
+- Integrate SoundCloud WS v2.28 (original search plus direct public track URL) and Traxsource v3.0 (six search modes and two ID lookups). Retain original archives' extracted files, settings and credits.
+- Use public web pages and normalized JSON, not a general-purpose proxy. SoundCloud locates track hydration by kind and matching permalink instead of a fixed array position. Traxsource parses HTML elements rather than comment markers, tolerating title icons, reordered attributes, and preorder dates.
+- Preserve the existing service, port, symlink target, credentials and registered same-port Beatport/Bandcamp files. Install 18 additional source-related files (10 menus, 6 includes, 2 settings) and three Python modules.
+- Reject unexpected hosts/paths and redirects; no login, audio download, browser impersonation or access-control workaround for the new sites.
+- Add 23 offline tests (81 total). Live SoundCloud/Traxsource access and Mp3tag GUI not verified; direct network DNS unavailable in test environment.
+
 ## 1.2.0-ubuntu.3 (2026-12-08)
 
 - Integrate the supplied Bandcamp 0.5.2 sources: six search/direct sources, two parser includes and settings. Preserve original source files and credits in `bandcamp-original/`.

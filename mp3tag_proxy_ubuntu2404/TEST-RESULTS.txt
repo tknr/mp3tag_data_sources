@@ -1,18 +1,6 @@
-Beatport + Bandcamp Helper 1.2.0-ubuntu.3
-Offline regression tests, 2026-12-08
-PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
-NAME="Debian GNU/Linux"
-VERSION_ID="13"
-VERSION="13 (trixie)"
-Python 3.13.5
-
-Bash syntax: PASS (install.sh and uninstall.sh)
-Python 3.12 grammar (AST): PASS (8 files)
-Live Bandcamp: NOT TESTED (DNS resolution unavailable in sandbox; curl error 6)
-Live Ubuntu 24.04.5 / Wine Mp3tag parser / Beatport account / systemd user manager / GNOME keyring: NOT TESTED for this build.
-
-test_401_from_catalog_refreshes_token_then_retries (test_auth.AuthTests.test_401_from_catalog_refreshes_token_then_retries) ... 2026-12-08 04:16:16 API answered 401, getting a new token
-2026-12-08 04:16:16 Refreshed Beatport token
+Debian 13 / Python 3.13.5; all network responses in tests are fixtures.
+test_401_from_catalog_refreshes_token_then_retries (test_auth.AuthTests.test_401_from_catalog_refreshes_token_then_retries) ... 2026-12-08 05:04:24 API answered 401, getting a new token
+2026-12-08 05:04:24 Refreshed Beatport token
 ok
 test_403_error_classification_no_sensitive_body (test_auth.AuthTests.test_403_error_classification_no_sensitive_body) ... ok
 test_cross_origin_redirect_disallowed (test_auth.AuthTests.test_cross_origin_redirect_disallowed) ... ok
@@ -24,29 +12,29 @@ test_invalid_token_values_redacted (test_auth.AuthTests.test_invalid_token_value
 test_logout_clears_token_mode (test_auth.AuthTests.test_logout_clears_token_mode) ... ok
 test_no_refresh_or_retry_on_catalog_403 (test_auth.AuthTests.test_no_refresh_or_retry_on_catalog_403) ... ok
 test_password_403_offers_token_import (test_auth.AuthTests.test_password_403_offers_token_import) ... ok
-test_password_exchange_uses_form_not_query (test_auth.AuthTests.test_password_exchange_uses_form_not_query) ... 2026-12-08 04:16:16 Logged in to Beatport API
+test_password_exchange_uses_form_not_query (test_auth.AuthTests.test_password_exchange_uses_form_not_query) ... 2026-12-08 05:04:24 Logged in to Beatport API
 ok
 test_password_http_403_is_reported_at_login_stage (test_auth.AuthTests.test_password_http_403_is_reported_at_login_stage) ... ok
-test_refresh_preserves_refresh_token_if_not_rotated (test_auth.AuthTests.test_refresh_preserves_refresh_token_if_not_rotated) ... 2026-12-08 04:16:16 Refreshed Beatport token
+test_refresh_preserves_refresh_token_if_not_rotated (test_auth.AuthTests.test_refresh_preserves_refresh_token_if_not_rotated) ... 2026-12-08 05:04:24 Refreshed Beatport token
 ok
-test_token_mode_expiry_never_uses_password_login (test_auth.AuthTests.test_token_mode_expiry_never_uses_password_login) ... 2026-12-08 04:16:16 Token refresh refused (HTTP 401)
+test_token_mode_expiry_never_uses_password_login (test_auth.AuthTests.test_token_mode_expiry_never_uses_password_login) ... 2026-12-08 05:04:24 Token refresh refused (HTTP 401)
 ok
 test_explicit_token_login_works_with_symlink_and_existing_account (test_auth.InstallerAuthTests.test_explicit_token_login_works_with_symlink_and_existing_account) ... ok
 test_failed_auth_does_not_install_sources (test_auth.InstallerAuthTests.test_failed_auth_does_not_install_sources) ... ok
-test_bad_url_and_cross_origin (test_bandcamp.LocalIntegrationTests.test_bad_url_and_cross_origin) ... 2026-12-08 04:16:16 Bandcamp error: Use a public https://artist.bandcamp.com/album/... or /track/... URL
-2026-12-08 04:16:16 127.0.0.1 "GET /bandcamp/page?url=https://evil.example/album/a HTTP/1.1" 400 -
-2026-12-08 04:16:16 127.0.0.1 "GET /bandcamp/search?q=x HTTP/1.1" 403 -
-2026-12-08 04:16:16 127.0.0.1 "GET /bandcamp/search?q=x HTTP/1.1" 403 -
+test_bad_url_and_cross_origin (test_bandcamp.LocalIntegrationTests.test_bad_url_and_cross_origin) ... 2026-12-08 05:04:24 Bandcamp error: Use a public https://artist.bandcamp.com/album/... or /track/... URL
+2026-12-08 05:04:24 127.0.0.1 "GET /bandcamp/page?url=https://evil.example/album/a HTTP/1.1" 400 -
+2026-12-08 05:04:24 127.0.0.1 "GET /bandcamp/search?q=x HTTP/1.1" 403 -
+2026-12-08 05:04:24 127.0.0.1 "GET /bandcamp/search?q=x HTTP/1.1" 403 -
 ok
-test_beatport_health_and_search_still_work (test_bandcamp.LocalIntegrationTests.test_beatport_health_and_search_still_work) ... 2026-12-08 04:16:17 127.0.0.1 "GET /health HTTP/1.1" 200 -
-2026-12-08 04:16:17 127.0.0.1 "GET /search/releases?q=Fixture HTTP/1.1" 200 -
+test_beatport_health_and_search_still_work (test_bandcamp.LocalIntegrationTests.test_beatport_health_and_search_still_work) ... 2026-12-08 05:04:25 127.0.0.1 "GET /health HTTP/1.1" 200 -
+2026-12-08 05:04:25 127.0.0.1 "GET /search/releases?q=Fixture HTTP/1.1" 200 -
 ok
-test_search_to_selected_album_and_track (test_bandcamp.LocalIntegrationTests.test_search_to_selected_album_and_track) ... 2026-12-08 04:16:17 127.0.0.1 "GET /bandcamp/search?q=A+%26+B+%E9%9F%B3%E6%A5%BD HTTP/1.1" 200 -
-2026-12-08 04:16:17 127.0.0.1 "GET /bandcamp/page?url=https%3A%2F%2Ffixture.bandcamp.com%2Falbum%2Fmusic HTTP/1.1" 200 -
-2026-12-08 04:16:17 127.0.0.1 "GET /bandcamp/page?url=https%3A%2F%2Ffixture.bandcamp.com%2Ftrack%2Fsong HTTP/1.1" 200 -
+test_search_to_selected_album_and_track (test_bandcamp.LocalIntegrationTests.test_search_to_selected_album_and_track) ... 2026-12-08 05:04:26 127.0.0.1 "GET /bandcamp/search?q=A+%26+B+%E9%9F%B3%E6%A5%BD HTTP/1.1" 200 -
+2026-12-08 05:04:26 127.0.0.1 "GET /bandcamp/page?url=https%3A%2F%2Ffixture.bandcamp.com%2Falbum%2Fmusic HTTP/1.1" 200 -
+2026-12-08 05:04:26 127.0.0.1 "GET /bandcamp/page?url=https%3A%2F%2Ffixture.bandcamp.com%2Ftrack%2Fsong HTTP/1.1" 200 -
 ok
-test_upstream_http_error_visible_to_client (test_bandcamp.LocalIntegrationTests.test_upstream_http_error_visible_to_client) ... 2026-12-08 04:16:18 Bandcamp error: Bandcamp upstream HTTP 403
-2026-12-08 04:16:18 127.0.0.1 "GET /bandcamp/search?q=x HTTP/1.1" 403 -
+test_upstream_http_error_visible_to_client (test_bandcamp.LocalIntegrationTests.test_upstream_http_error_visible_to_client) ... 2026-12-08 05:04:26 Bandcamp error: Bandcamp upstream HTTP 403
+2026-12-08 05:04:26 127.0.0.1 "GET /bandcamp/search?q=x HTTP/1.1" 403 -
 ok
 test_403_and_rate_limit_are_not_retried (test_bandcamp.PublicClientTests.test_403_and_rate_limit_are_not_retried) ... ok
 test_album_metadata (test_bandcamp.PublicClientTests.test_album_metadata) ... ok
@@ -62,27 +50,118 @@ test_track_metadata (test_bandcamp.PublicClientTests.test_track_metadata) ... ok
 test_valid_url_normalization (test_bandcamp.PublicClientTests.test_valid_url_normalization) ... ok
 test_sources_match_custom_port_and_original_tag_parser (test_bandcamp.SourceAndUpgradeTests.test_sources_match_custom_port_and_original_tag_parser) ... ok
 test_upgrade_preserves_beatport_config_and_edited_sources (test_bandcamp.SourceAndUpgradeTests.test_upgrade_preserves_beatport_config_and_edited_sources) ... ok
-test_direct_track_and_urls (test_port.HTTPTests.test_direct_track_and_urls) ... 2026-12-08 04:16:18 127.0.0.1 "GET /track/20001 HTTP/1.1" 200 -
-2026-12-08 04:16:18 127.0.0.1 "GET /lookup?url=https%3A%2F%2Fwww.beatport.com%2Ftrack%2Ffixture-track%2F20001 HTTP/1.1" 200 -
-2026-12-08 04:16:18 127.0.0.1 "GET /release/10001 HTTP/1.1" 200 -
-2026-12-08 04:16:18 127.0.0.1 "GET /lookup?url=https%3A%2F%2Fwww.beatport.com%2Frelease%2Ffixture-release%2F10001 HTTP/1.1" 200 -
+test_all_sources_settings_and_custom_port (test_extra.InstallerTests.test_all_sources_settings_and_custom_port) ... ok
+test_upgrade_existing_bandcamp_preserves_auth_and_symlink (test_extra.InstallerTests.test_upgrade_existing_bandcamp_preserves_auth_and_symlink) ... ok
+test_beatport_unchanged (test_extra.IntegrationTests.test_beatport_unchanged) ... 2026-12-08 05:04:27 127.0.0.1 "GET /health HTTP/1.1" 200 -
+2026-12-08 05:04:27 127.0.0.1 "GET /track/20001 HTTP/1.1" 200 -
 ok
-test_health (test_port.HTTPTests.test_health) ... 2026-12-08 04:16:19 127.0.0.1 "GET /health HTTP/1.1" 200 -
+test_reject_invalid_host_and_url (test_extra.IntegrationTests.test_reject_invalid_host_and_url) ... 2026-12-08 05:04:27 Public catalog error: URL must use the expected public site hostname
+2026-12-08 05:04:27 127.0.0.1 "GET /soundcloud/page?url=https://evil.test/a/b HTTP/1.1" 400 -
+2026-12-08 05:04:27 Public catalog error: Invalid Traxsource track/title ID
+2026-12-08 05:04:27 127.0.0.1 "GET /traxsource/track/abc HTTP/1.1" 400 -
+2026-12-08 05:04:27 127.0.0.1 "GET /traxsource/search/tracks?q=x HTTP/1.1" 403 -
+2026-12-08 05:04:27 127.0.0.1 "GET /soundcloud/search?q=x HTTP/1.1" 403 -
 ok
-test_host_and_origin_rejected (test_port.HTTPTests.test_host_and_origin_rejected) ... 2026-12-08 04:16:19 127.0.0.1 "GET /health HTTP/1.1" 403 -
-2026-12-08 04:16:19 127.0.0.1 "GET /health HTTP/1.1" 403 -
-2026-12-08 04:16:19 127.0.0.1 "GET /health HTTP/1.1" 403 -
+test_soundcloud_http (test_extra.IntegrationTests.test_soundcloud_http) ... 2026-12-08 05:04:28 127.0.0.1 "GET /soundcloud/search?q=A+%26+B HTTP/1.1" 200 -
+2026-12-08 05:04:28 127.0.0.1 "GET /soundcloud/page?url=https%3A%2F%2Fsoundcloud.com%2Ffixture-artist%2Ftrack-name HTTP/1.1" 200 -
 ok
-test_idle_does_not_stop_active_work (test_port.HTTPTests.test_idle_does_not_stop_active_work) ... 2026-12-08 04:16:20 Mp3tag is not running; stopping helper until the next lookup
+test_trax_http (test_extra.IntegrationTests.test_trax_http) ... 2026-12-08 05:04:28 127.0.0.1 "GET /traxsource/search/tracks?q=A HTTP/1.1" 200 -
+2026-12-08 05:04:28 127.0.0.1 "GET /traxsource/track/123 HTTP/1.1" 200 -
+2026-12-08 05:04:28 127.0.0.1 "GET /traxsource/search/titles?q=A HTTP/1.1" 200 -
+2026-12-08 05:04:28 127.0.0.1 "GET /traxsource/title/456 HTTP/1.1" 200 -
 ok
-test_release_and_artwork (test_port.HTTPTests.test_release_and_artwork) ... 2026-12-08 04:16:20 127.0.0.1 "GET /release/10001 HTTP/1.1" 200 -
+test_bad_urls (test_extra.SoundCloudTests.test_bad_urls) ... ok
+test_date_fallback (test_extra.SoundCloudTests.test_date_fallback) ... ok
+test_direct_and_strip_tracking (test_extra.SoundCloudTests.test_direct_and_strip_tracking) ... ok
+test_no_track_or_wrong_track (test_extra.SoundCloudTests.test_no_track_or_wrong_track) ... ok
+test_position_independent_and_tags (test_extra.SoundCloudTests.test_position_independent_and_tags) ... ok
+test_search_html (test_extra.SoundCloudTests.test_search_html) ... ok
+test_search_hydration (test_extra.SoundCloudTests.test_search_hydration) ... ok
+test_foreign_artwork (test_extra.TransportTests.test_foreign_artwork) ... ok
+test_redirect_policy (test_extra.TransportTests.test_redirect_policy) ... ok
+test_upstream_403_visible (test_extra.TransportTests.test_upstream_403_visible) ... ok
+test_bad_redirect (test_extra.TraxTests.test_bad_redirect) ... ok
+test_empty_search (test_extra.TraxTests.test_empty_search) ... ok
+test_invalid_ids_and_mismatch (test_extra.TraxTests.test_invalid_ids_and_mismatch) ... ok
+test_release_metadata (test_extra.TraxTests.test_release_metadata) ... ok
+test_release_search (test_extra.TraxTests.test_release_search) ... ok
+test_search_minified_icon_and_separate_rows (test_extra.TraxTests.test_search_minified_icon_and_separate_rows) ... ok
+test_track_metadata (test_extra.TraxTests.test_track_metadata) ... ok
+test_all_four_paths_and_403_cooldown (test_firefox_import.BrowserImportTests.test_all_four_paths_and_403_cooldown) ... 2026-12-08 05:04:29 Traxsource access error: upstream HTTP 403; authorized browser import available (see TRAXSOURCE-FIREFOX.md)
+2026-12-08 05:04:29 127.0.0.1 "GET /traxsource/search/tracks?q=House HTTP/1.1" 403 -
+2026-12-08 05:04:29 Traxsource browser import saved (search)
+2026-12-08 05:04:29 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 200 -
+2026-12-08 05:04:29 127.0.0.1 "GET /traxsource/search/tracks?q=House HTTP/1.1" 200 -
+2026-12-08 05:04:29 Traxsource browser import saved (detail)
+2026-12-08 05:04:29 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 200 -
+2026-12-08 05:04:29 127.0.0.1 "GET /traxsource/track/123 HTTP/1.1" 200 -
+2026-12-08 05:04:29 Traxsource access error: upstream HTTP 403; authorized browser import available (see TRAXSOURCE-FIREFOX.md)
+2026-12-08 05:04:29 127.0.0.1 "GET /traxsource/search/titles?q=House HTTP/1.1" 403 -
+2026-12-08 05:04:29 Traxsource browser import saved (search)
+2026-12-08 05:04:29 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 200 -
+2026-12-08 05:04:29 127.0.0.1 "GET /traxsource/search/titles?q=House HTTP/1.1" 200 -
+2026-12-08 05:04:29 Traxsource browser import saved (detail)
+2026-12-08 05:04:29 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 200 -
+2026-12-08 05:04:29 127.0.0.1 "GET /traxsource/title/456 HTTP/1.1" 200 -
+2026-12-08 05:04:29 127.0.0.1 "GET /health HTTP/1.1" 200 -
+2026-12-08 05:04:29 127.0.0.1 "GET /track/20001 HTTP/1.1" 200 -
 ok
-test_search_release_and_cache (test_port.HTTPTests.test_search_release_and_cache) ... 2026-12-08 04:16:21 127.0.0.1 "GET /search/releases?q=Test+Artist HTTP/1.1" 200 -
-2026-12-08 04:16:21 127.0.0.1 "GET /search/releases?q=Test+Artist HTTP/1.1" 200 -
+test_bad_page_never_overwrites_existing (test_firefox_import.BrowserImportTests.test_bad_page_never_overwrites_existing) ... 2026-12-08 05:04:29 Traxsource browser import saved (detail)
+2026-12-08 05:04:29 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 200 -
+2026-12-08 05:04:29 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 502 -
+2026-12-08 05:04:29 127.0.0.1 "GET /traxsource/track/123 HTTP/1.1" 200 -
 ok
-test_track_search (test_port.HTTPTests.test_track_search) ... 2026-12-08 04:16:21 127.0.0.1 "GET /search/tracks?q=Fixture HTTP/1.1" 200 -
+test_cli_pair_and_rotate (test_firefox_import.BrowserImportTests.test_cli_pair_and_rotate) ... ok
+test_forbidden_host_origin_and_get (test_firefox_import.BrowserImportTests.test_forbidden_host_origin_and_get) ... 2026-12-08 05:04:30 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+2026-12-08 05:04:30 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+2026-12-08 05:04:30 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+2026-12-08 05:04:30 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+2026-12-08 05:04:30 127.0.0.1 "GET /traxsource/browser-import HTTP/1.1" 404 -
 ok
-test_unknown_endpoint (test_port.HTTPTests.test_unknown_endpoint) ... 2026-12-08 04:16:22 127.0.0.1 "GET /invalid HTTP/1.1" 404 -
+test_insecure_token_rejected (test_firefox_import.BrowserImportTests.test_insecure_token_rejected) ... 2026-12-08 05:04:31 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 500 -
+ok
+test_reject_foreign_or_non_catalog_and_challenge (test_firefox_import.BrowserImportTests.test_reject_foreign_or_non_catalog_and_challenge) ... 2026-12-08 05:04:31 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 400 -
+2026-12-08 05:04:31 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 400 -
+2026-12-08 05:04:31 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 400 -
+2026-12-08 05:04:31 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+ok
+test_reject_non_json_and_unknown_post (test_firefox_import.BrowserImportTests.test_reject_non_json_and_unknown_post) ... 2026-12-08 05:04:32 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 400 -
+2026-12-08 05:04:32 127.0.0.1 "POST /search/tracks HTTP/1.1" 404 -
+2026-12-08 05:04:32 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 400 -
+2026-12-08 05:04:32 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 400 -
+ok
+test_reject_oversize (test_firefox_import.BrowserImportTests.test_reject_oversize) ... 2026-12-08 05:04:33 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 413 -
+ok
+test_token_lifecycle_and_mode (test_firefox_import.BrowserImportTests.test_token_lifecycle_and_mode) ... 2026-12-08 05:04:33 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+2026-12-08 05:04:33 Traxsource browser import saved (detail)
+2026-12-08 05:04:33 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 200 -
+2026-12-08 05:04:33 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+ok
+test_unpaired_missing_and_wrong_token (test_firefox_import.BrowserImportTests.test_unpaired_missing_and_wrong_token) ... 2026-12-08 05:04:34 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+2026-12-08 05:04:34 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+2026-12-08 05:04:34 127.0.0.1 "POST /traxsource/browser-import HTTP/1.1" 403 -
+ok
+test_direct_track_and_urls (test_port.HTTPTests.test_direct_track_and_urls) ... 2026-12-08 05:04:34 127.0.0.1 "GET /track/20001 HTTP/1.1" 200 -
+2026-12-08 05:04:34 127.0.0.1 "GET /lookup?url=https%3A%2F%2Fwww.beatport.com%2Ftrack%2Ffixture-track%2F20001 HTTP/1.1" 200 -
+2026-12-08 05:04:34 127.0.0.1 "GET /release/10001 HTTP/1.1" 200 -
+2026-12-08 05:04:34 127.0.0.1 "GET /lookup?url=https%3A%2F%2Fwww.beatport.com%2Frelease%2Ffixture-release%2F10001 HTTP/1.1" 200 -
+ok
+test_health (test_port.HTTPTests.test_health) ... 2026-12-08 05:04:35 127.0.0.1 "GET /health HTTP/1.1" 200 -
+ok
+test_host_and_origin_rejected (test_port.HTTPTests.test_host_and_origin_rejected) ... 2026-12-08 05:04:35 127.0.0.1 "GET /health HTTP/1.1" 403 -
+2026-12-08 05:04:35 127.0.0.1 "GET /health HTTP/1.1" 403 -
+2026-12-08 05:04:35 127.0.0.1 "GET /health HTTP/1.1" 403 -
+ok
+test_idle_does_not_stop_active_work (test_port.HTTPTests.test_idle_does_not_stop_active_work) ... 2026-12-08 05:04:35 Mp3tag is not running; stopping helper until the next lookup
+ok
+test_release_and_artwork (test_port.HTTPTests.test_release_and_artwork) ... 2026-12-08 05:04:36 127.0.0.1 "GET /release/10001 HTTP/1.1" 200 -
+ok
+test_search_release_and_cache (test_port.HTTPTests.test_search_release_and_cache) ... 2026-12-08 05:04:36 127.0.0.1 "GET /search/releases?q=Test+Artist HTTP/1.1" 200 -
+2026-12-08 05:04:36 127.0.0.1 "GET /search/releases?q=Test+Artist HTTP/1.1" 200 -
+ok
+test_track_search (test_port.HTTPTests.test_track_search) ... 2026-12-08 05:04:37 127.0.0.1 "GET /search/tracks?q=Fixture HTTP/1.1" 200 -
+ok
+test_unknown_endpoint (test_port.HTTPTests.test_unknown_endpoint) ... 2026-12-08 05:04:37 127.0.0.1 "GET /invalid HTTP/1.1" 404 -
 ok
 test_alias_to_standard_layout (test_port.PortTests.test_alias_to_standard_layout) ... ok
 test_config_mode (test_port.PortTests.test_config_mode) ... ok
@@ -99,8 +178,40 @@ test_secret_passed_stdin_not_argv (test_port.PortTests.test_secret_passed_stdin_
 test_settings_and_parser_unchanged (test_port.PortTests.test_settings_and_parser_unchanged) ... ok
 test_socket_activation_fd3 (test_port.PortTests.test_socket_activation_fd3) ... ok
 test_unit_config (test_port.PortTests.test_unit_config) ... ok
+test_bad_import_cannot_replace_good_import (test_traxsource_import.ImportTests.test_bad_import_cannot_replace_good_import) ... ok
+test_cli (test_traxsource_import.ImportTests.test_cli) ... ok
+test_cooldown_and_import_during_cooldown (test_traxsource_import.ImportTests.test_cooldown_and_import_during_cooldown) ... ok
+test_cooldown_expires (test_traxsource_import.ImportTests.test_cooldown_expires) ... ok
+test_exact_query (test_traxsource_import.ImportTests.test_exact_query) ... ok
+test_invalid_html_and_url (test_traxsource_import.ImportTests.test_invalid_html_and_url) ... ok
+test_loopback_403_then_import_without_restart (test_traxsource_import.ImportTests.test_loopback_403_then_import_without_restart) ... 2026-12-08 05:04:40 Traxsource access error: Traxsource: upstream HTTP 403; authorized browser import available (see TRAXSOURCE-FIREFOX.md)
+2026-12-08 05:04:40 127.0.0.1 "GET /traxsource/search/tracks?q=House HTTP/1.1" 403 -
+2026-12-08 05:04:40 127.0.0.1 "GET /traxsource/search/tracks?q=House HTTP/1.1" 200 -
+2026-12-08 05:04:40 Traxsource access error: Traxsource: upstream HTTP 403; authorized browser import available (see TRAXSOURCE-FIREFOX.md)
+2026-12-08 05:04:40 127.0.0.1 "GET /traxsource/search/titles?q=House HTTP/1.1" 403 -
+2026-12-08 05:04:40 127.0.0.1 "GET /traxsource/search/titles?q=House HTTP/1.1" 200 -
+2026-12-08 05:04:40 127.0.0.1 "GET /traxsource/track/123 HTTP/1.1" 200 -
+ok
+test_no_raw_html_or_secrets (test_traxsource_import.ImportTests.test_no_raw_html_or_secrets) ... ok
+test_release_search_and_detail (test_traxsource_import.ImportTests.test_release_search_and_detail) ... ok
+test_remove (test_traxsource_import.ImportTests.test_remove) ... ok
+test_search_import_and_port (test_traxsource_import.ImportTests.test_search_import_and_port) ... ok
+test_track_detail_canonical (test_traxsource_import.ImportTests.test_track_detail_canonical) ... ok
 
 ----------------------------------------------------------------------
-Ran 58 tests in 8.245s
+Ran 103 tests in 15.790s
 
 OK
+
+Chromium 144 synthetic DOM test (no external site navigation):
+PASS DOM extraction: https://www.traxsource.com/search/tracks?term=House results
+PASS DOM extraction: https://www.traxsource.com/search/titles?term=House results
+PASS DOM extraction: https://www.traxsource.com/track/123/a-b bpm
+PASS DOM extraction: https://www.traxsource.com/title/456/release catalog
+PASS DOM extraction: https://www.traxsource.com/track/123/a-b title_id
+PASS DOM rejection: https://www.traxsource.com/search/tracks?term=House
+PASS DOM rejection: https://example.com/track/123
+PASS DOM rejection: https://www.traxsource.com/account
+
+Python 3.12 AST, Node.js syntax, Bash syntax: PASS.
+Firefox WebExtension runtime, live Traxsource HTML, Ubuntu/Snap/Wine GUI: NOT TESTED.
